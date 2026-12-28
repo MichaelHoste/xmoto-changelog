@@ -181,4 +181,7 @@ module.exports = [
   { name: '2026/12-26/02-controls-fade', phone: true, query: 'level=943&mobile=true', length: 6, touch_run: true },
   { name: '2026/12-26/06-replay-blocks', page: true, width: 1280, height: 800, density: 1.5, query: 'level=4304&record=watch', setup: seek(24), length: 6,
     mouse: [[0, [640, 420]], [1.3, '.rp-timeline@0.5', 'down'], [4.6, '.rp-timeline@0.36', 'up', 2.8], [6, [700, 480]]] },
+  { name: '2026/12-28/01-level-packs', page: true, width: 920, height: 500, query: 'level=943', clean: true, length: 10.3, poster: 4.2,
+    setup: async ({ page }) => { await page.evaluate(() => { window.__level.paused = true; document.querySelector('#level-picker-button').click(); }); await page.waitForTimeout(500); },
+    mouse: [[0, [480, 62]], [1.3, '.lp-pack-button@0.9', 'click', 0.8], [3.1, '.lp-crappy@0.87', 'click', 0.9], [5.2, '.lp-pack-option[data-index="7"]', null, 0.9], [6, '.lp-pack-option[data-index="7"]', 'click'], [7.9, '#lp-row-7@0.36', null, 0.8]] },
 ];
