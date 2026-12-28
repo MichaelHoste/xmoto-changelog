@@ -5,7 +5,8 @@
 //
 // The title, the summary and the commits come from the .md file; "Shown as"
 // gives the layout of its media, "Labels" the names of its 2 sides.
-const fs   = require('fs');
+const fs     = require('fs');
+const crypto = require('crypto');
 const path = require('path');
 
 const ROOT   = path.join(__dirname, '..');
@@ -31,10 +32,15 @@ const webp_size = (file) => {
   }
 };
 
-// An image or a video ({ file: without its extension, video:, size: })
+// The address of a file, with its version (from its content): the browser can keep
+// it, and never shows an old one
+const address = (file) => `${file}?v=${crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, file))).digest('hex').slice(0, 8)}`;
+
+// An image or a video ({ file: without its extension, video:, size: }), loaded by
+// page.html when it's looked at
 const element = ({ file, video, size: [width, height] }, alt) => video
-  ? `<video data-src="${file}.mp4" data-poster="${file}.poster.webp" width="${width}" height="${height}" aria-label="${alt}" muted playsinline preload="none"></video>`
-  : `<img src="${file}.webp" width="${width}" height="${height}" alt="${alt}" loading="lazy" decoding="async">`;
+  ? `<video data-src="${address(`${file}.mp4`)}" data-av1="${address(`${file}.av1.mp4`)}" data-poster="${address(`${file}.poster.webp`)}" width="${width}" height="${height}" aria-label="${alt}" muted playsinline preload="none"></video>`
+  : `<img data-src="${address(`${file}.webp`)}" width="${width}" height="${height}" alt="${alt}" decoding="async">`;
 
 const figure = (clip, title, shown, labels) => {
   const [width, height] = (clip.after || clip.only).size;
@@ -68,9 +74,9 @@ const change = (dir, name) => {
     const clips  = {};
     for (const file of list(path.join(ROOT, dir))) {
       const parts = file.startsWith(`${base}.`) && file.match(/^(.*?)(?:\.(\d+))?(?:\.(before|after))?(?:\.(webp|mp4))$/);
-      if (!parts || parts[0].endsWith('.poster.webp')) continue;
+      if (!parts || /\.(poster\.webp|av1\.mp4)$/.test(file)) continue;
       const video = parts[4] == 'mp4', stem = file.replace(/\.(webp|mp4)$/, '');
-      if (video && !fs.existsSync(path.join(ROOT, dir, `${stem}.poster.webp`))) continue; // (being filmed)
+      if (video && !['poster.webp', 'av1.mp4'].every((end) => fs.existsSync(path.join(ROOT, dir, `${stem}.${end}`)))) continue; // (being filmed)
       const size  = webp_size(path.join(ROOT, dir, `${stem}${video ? '.poster' : ''}.webp`));
       const phone = size[0] / size[1] > 2.1 && size[0] == 1688 || size[1] == 1688;
       (clips[parts[2] || '1'] = clips[parts[2] || '1'] || {})[parts[3] || 'only'] = { file: `${dir}/${stem}`, video, size, phone };

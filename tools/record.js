@@ -1,10 +1,12 @@
 // Films the images and the videos of the changelog (shots.js), in the versions
 // of the time (versions.js), next to their .md file:
 //
-//   node changelog/tools/record.js [--draft] [name...]
+//   node changelog/tools/record.js [--draft|--encode] [name...]
 //
 // "name": a part of the path of the .md file (ex. 2013/10-08 or grass). --draft: a
 // contact sheet per shot in /tmp instead (6 images per side), to prepare it.
+// --encode: only compresses the images and videos again, from the images of the last filming
+// (kept in /tmp, 5 GB for everything).
 //
 // This repository has to be the folder changelog/ of the game
 // (github.com/MichaelHoste/xmoto.io), with its full git history and its
@@ -20,6 +22,7 @@ const { install_clock, set_view, bike, drive, play_run } = require('./page');
 const OUTPUT  = path.join(__dirname, '..');
 const TEMP    = path.join(os.tmpdir(), 'xmoto-changelog');
 const DRAFT   = process.argv.includes('--draft');
+const ENCODE  = process.argv.includes('--encode');
 const wanted  = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
 const SHOTS   = require(process.env.SHOTS || './shots');
 const { start_run } = require('../../test/demo_video/page');
@@ -36,7 +39,9 @@ const change = (shot) => {
   if (!file) throw new Error(`${shot.name}: no .md file`);
   const text    = fs.readFileSync(path.join(dir, file), 'utf8');
   const version = (label) => (text.match(new RegExp(`\\*\\*${label}:\\*\\* \`(\\w+)\``)) || [])[1];
-  return { base: path.join(OUTPUT, shot.name), before: version('Before'), after: version('After') || version('Version') };
+  // (the pixels it takes on the page, on a Retina screen: no file is wider)
+  const fit = shot.fit || (/\*\*Shown as:\*\* 2 videos side by side/.test(text) ? 750 : 1524);
+  return { base: path.join(OUTPUT, shot.name), fit, before: version('Before'), after: version('After') || version('Version') };
 };
 
 // The mouse of a shot: [second, a selector or [x, y], what it does there, how
@@ -75,7 +80,7 @@ const mouse_of = async (page, moves) => {
 };
 
 const film = async (browser, shot, side, version, log) => {
-  if (shot.drawn) { // (a page of its own, not the game)
+  if (shot.drawn && !ENCODE) { // (a page of its own, not the game)
     const page = await browser.newPage({ viewport: { width: shot.width, height: shot.height }, deviceScaleFactor: 2 });
     const dir  = path.join(TEMP, 'frames', `${shot.name.replace(/\//g, '-')}.drawn`);
     fs.mkdirSync(dir, { recursive: true });
@@ -89,6 +94,7 @@ const film = async (browser, shot, side, version, log) => {
     const { width = 960, height = 600, view } = shot, hd = 1.6;
     shot = { ...shot, width: width * hd, height: height * hd, view: { ...view, scale: view.scale * hd } };
   }
+  if (ENCODE) return { dir: path.join(TEMP, 'frames', `${shot.name.replace(/\//g, '-')}${shot.clip_name ? `.${shot.clip_name}` : ''}.${shot.mosaic ? 'mosaic' : shot.drawn ? 'drawn' : side}`), still: !shot.length, fps: shot.fps || 60, shot };
   const s      = { fps: 60, length: 0, from: 0, width: 960, height: 600, ...shot, ...(shot[side] || {}) };
   const still  = !s.length;
   const page_shot = !!s.page; // (else the game alone, in a window high enough: the pages center it)
@@ -223,21 +229,34 @@ const film_mosaic = async (browser, shot, side, version, log) => {
   return { ...tiles[0], dir };
 };
 
-const encode = async (base, { dir, still, fps, shot }) => {
-  if (still) return run('cwebp', ['-quiet', ...(shot.lossless ? ['-lossless'] : ['-q', '90', '-sharp_yuv']), path.join(dir, '0000.png'), '-o', `${base}.webp`]);
-  await run('ffmpeg', ['-v', 'error', '-y', '-framerate', String(fps), '-i', path.join(dir, '%04d.jpg'), '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2:out_color_matrix=bt709:out_range=tv,format=yuv420p',
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', String(shot.crf || 21), '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', `${base}.mp4`]);
-  await run('cwebp', ['-quiet', '-q', '82', path.join(dir, `${String(Math.round((shot.poster || 0) * fps)).padStart(4, '0')}.jpg`), '-o', `${base}.poster.webp`]);
+const image_width = (data) => {
+  if (data[0] == 0x89) return data.readUInt32BE(16); // (PNG)
+  for (let i = 2; ; i += 2 + data.readUInt16BE(i + 2)) if (data[i + 1] >= 0xc0 && data[i + 1] <= 0xc2) return data.readUInt16BE(i + 7); // (JPEG)
+};
+
+// A video, twice: in AV1 (a third to a half of the size for a better quality, not
+// read by every browser) and in H.264 (read by all of them)
+const encode = async (base, fit, { dir, still, fps, shot }) => {
+  const webp = (options, image, file) => {
+    const width = image_width(fs.readFileSync(path.join(dir, image)));
+    return run('cwebp', ['-quiet', ...options, ...(width > fit ? ['-resize', String(fit), '0'] : []), path.join(dir, image), '-o', file]);
+  };
+  if (still) return webp(shot.lossless ? ['-lossless'] : ['-q', '90', '-sharp_yuv'], '0000.png', `${base}.webp`);
+  const video = (codec, file) => run('ffmpeg', ['-v', 'error', '-y', '-framerate', String(fps), '-i', path.join(dir, '%04d.jpg'), '-vf', `scale='trunc(min(iw,${fit})/2)*2':-2:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p`,
+    ...codec, '-g', '300', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', file]);
+  await video(['-c:v', 'libsvtav1', '-preset', '4', '-crf', '38'], `${base}.av1.mp4`);
+  await video(['-c:v', 'libx264', '-preset', 'veryslow', '-tune', 'animation', '-crf', '23'], `${base}.mp4`);
+  await webp(['-q', '82'], `${String(Math.round((shot.poster || 0) * fps)).padStart(4, '0')}.jpg`, `${base}.poster.webp`);
 };
 
 (async () => {
   const shots   = SHOTS.filter((shot) => !wanted.length || wanted.some((name) => shot.name.includes(name)));
   const browser = await chromium.launch({ args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio'] });
   const tasks   = shots.flatMap((shot) => {
-    const { base, before, after } = change(shot);
+    const { base, fit, before, after } = change(shot);
     const versions = { before: (shot.before || {}).version || before, after: (shot.after || {}).version || after };
     const sides    = shot.sides || (before ? ['before', 'after'] : ['after']);
-    return [{ shot, base, sides, versions }];
+    return [{ shot, base, fit, sides, versions }];
   });
   const queue = tasks.flatMap((task) => { task.done = {}; task.log = []; return task.sides.map((side) => ({ task, side })); });
   let failed = 0;
@@ -246,9 +265,9 @@ const encode = async (base, { dir, still, fps, shot }) => {
       const { task, side } = job, { shot, base, sides, versions } = task;
       const label = shot.name + (shot.clip_name ? `.${shot.clip_name}` : '');
       try {
-        const result = await (shot.mosaic ? film_mosaic : film)(browser, shot, side, versions[side], task.log);
+        const result = await (shot.mosaic && !ENCODE ? film_mosaic : film)(browser, shot, side, versions[side], task.log);
         const name = `${base}${shot.clip_name ? `.${shot.clip_name}` : ''}${sides.length > 1 ? `.${side}` : ''}`;
-        if (!DRAFT) await encode(name, result);
+        if (!DRAFT) await encode(name, task.fit, result);
         task.done[side] = result;
         if (sides.every((side) => task.done[side])) {
           if (DRAFT) {

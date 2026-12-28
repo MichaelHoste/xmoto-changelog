@@ -23,7 +23,7 @@
         --top: 26px;    /* from the top of the window to them, once they stay there */
       }
       *, ::before, ::after { box-sizing: border-box; }
-      html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+      html { -webkit-text-size-adjust: 100%; }
       body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; }
       a { color: var(--blue-ink); text-decoration-color: rgba(11, 118, 179, 0.35); text-underline-offset: 2px; }
       a:hover { text-decoration-color: currentColor; }
@@ -85,7 +85,7 @@
 
       /* The images and the videos */
       figure { position: relative; margin: 12px 0 0; }
-      figure img, figure video { display: block; width: 100%; height: auto; }
+      figure img, figure video { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); color: transparent; } /* (their place, before they're loaded) */
       .shot:not(.phone), .slider:not(.phone), .pair .side { overflow: hidden; border-radius: 10px; background: #dfe3e8; box-shadow: 0 1px 2px rgba(20, 30, 45, 0.18), 0 8px 26px rgba(20, 30, 45, 0.14); }
       .label { position: absolute; left: 9px; top: 9px; padding: 2px 9px; border-radius: 12px; background: rgba(16, 20, 26, 0.72); color: #fff; font-size: 11.5px; font-weight: 600; line-height: 1.5; pointer-events: none; }
       video { cursor: pointer; }
@@ -192,14 +192,23 @@
       light()
       document.querySelector('main').classList.add('live')
 
-      // The videos of a figure play together while it's on the screen, then
-      // start again together. A click pauses them
-      var still   = matchMedia('(prefers-reduced-motion: reduce)').matches
-      var players = [...document.querySelectorAll('figure')].filter(function(figure) { return figure.querySelector('video') }).map(function(figure) {
-        var videos = [...figure.querySelectorAll('video')], loaded = false, visible = false, stopped = still, ended = 0
+      // The files, only for what's looked at: the images of the figures around the
+      // screen, the videos of the ones on it, once the page has stayed there a moment
+      // (a jump or a fast scroll loads nothing on its way). A video is fetched once and
+      // kept (a blob): it isn't asked again when it loops or comes back on the screen
+      var AV1   = document.createElement('video').canPlayType('video/mp4; codecs="av01.0.09M.08"') != ''
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches
+      var WAIT  = 200 // ms
+
+      var players = new Map([...document.querySelectorAll('figure')].map(function(figure) {
+        var videos  = [...figure.querySelectorAll('video')], images = [...figure.querySelectorAll('img')]
+        var loading = null, ready = false, visible = false, stopped = still, ended = 0
+
+        // The videos of a figure play together, then start again together. A click pauses them
         var update = function() {
+          if (!videos.length) return
           figure.classList.toggle('paused', stopped)
-          videos.forEach(function(video) { visible && !stopped ? video.play().catch(function() {}) : video.pause() })
+          videos.forEach(function(video) { ready && visible && !stopped ? video.play().catch(function() {}) : video.pause() })
         }
         videos.forEach(function(video) {
           video.addEventListener('ended', function() {
@@ -214,25 +223,55 @@
           stopped = !stopped
           update()
         })
-        return {
-          figure: figure,
-          load: function() {
-            if (loaded) return
-            loaded = true
-            videos.forEach(function(video) { video.poster = video.dataset.poster; video.preload = 'auto'; video.src = video.dataset.src })
-            update() // (already on the screen, after a jump: play was asked before the file was set)
-          },
-          show: function(now) { visible = now; update() }
+
+        var fetch_video = function(video) {
+          var url = AV1 ? video.dataset.av1 : video.dataset.src
+          return fetch(url, { cache: 'force-cache', signal: loading.signal }).then(function(response) {
+            if (!response.ok) throw new Error(response.status)
+            return response.blob()
+          }).then(function(blob) { return URL.createObjectURL(blob) }, function(error) {
+            if (error.name == 'AbortError') throw error
+            return url // (the page opened as a file: no fetch)
+          })
         }
-      })
-      var player_of = new Map(players.map(function(player) { return [player.figure, player] }))
-      var near = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) { if (entry.isIntersecting) { player_of.get(entry.target).load(); near.unobserve(entry.target) } })
-      }, { rootMargin: '900px 0px' })
+        return [figure, {
+          near: function() {
+            images.forEach(function(image) { if (!image.src) image.src = image.dataset.src })
+            videos.forEach(function(video) { if (!video.poster) video.poster = video.dataset.poster })
+          },
+          play: function() {
+            if (loading || !videos.length) return
+            loading = new AbortController()
+            Promise.all(videos.map(fetch_video)).then(function(urls) {
+              videos.forEach(function(video, i) { video.preload = 'auto'; video.src = urls[i] })
+              ready = true
+              update()
+            }, function() { loading = null }) // (left before the end: again the next time)
+          },
+          leave: function() { if (loading && !ready) loading.abort() },
+          show:  function(now) { visible = now; update() }
+        }]
+      }))
+
+      // Calls enter() for a figure that stays WAIT ms in a zone around the screen, and leave()
+      var watch = function(margin, enter, leave) {
+        var timers   = new Map()
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            var figure = entry.target, player = players.get(figure)
+            clearTimeout(timers.get(figure))
+            if (entry.isIntersecting) timers.set(figure, setTimeout(function() { enter(player) }, WAIT))
+            else if (leave) leave(player)
+          })
+        }, { rootMargin: margin + 'px 0px' })
+        players.forEach(function(player, figure) { observer.observe(figure) })
+      }
+      watch(700, function(player) { player.near() })
+      watch(150, function(player) { player.play() }, function(player) { player.leave() })
       var seen = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) { player_of.get(entry.target).show(entry.isIntersecting) })
+        entries.forEach(function(entry) { players.get(entry.target).show(entry.isIntersecting) })
       }, { threshold: 0.35 })
-      players.forEach(function(player) { near.observe(player.figure); seen.observe(player.figure) })
+      players.forEach(function(player, figure) { seen.observe(figure) })
     </script>
   </body>
 </html>

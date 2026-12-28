@@ -9,6 +9,7 @@
 //   from, length   in seconds (no length: an image); slow: 2 = twice slower
 //   width, height  of the game, or of the window (page: true); clip: [x, y, width, height]
 //   view       { scale: pixels per meter, at: [x, y] (else it follows the bike) }
+//   fit        its width on the page in pixels, if it isn't alone nor side by side
 //   keys       [[second, key, how long]]; repeat: the repetition of the keyboard (early 2013)
 //   drive      { speed } a careful driver; run: the run of ../../test/demo_video/run.json (level 943)
 //   mouse, type    what the mouse does and what is typed (record.js)
@@ -141,8 +142,8 @@ module.exports = [
   { name: '2026/12-16/02-living-levels', sides: ['after'], after: { version: '0893e1d' }, level: 11600, query: 'level=11600&record=watch', length: 9, setup: seek(31), css: '.rp-player, #levels-block { display: none !important }' },
   { name: '2026/12-16/02-living-levels', clip_name: '2', sides: ['after'], after: { version: '0893e1d' }, level: 3110, query: 'level=3110&record=watch', length: 9, setup: seek(37.6), css: '.rp-player, #levels-block { display: none !important }' },
   { name: '2026/12-16/03-moving-blocks', sides: ['after'], after: { version: '0893e1d' }, level: 4304, query: 'level=4304&record=watch', length: 8, setup: seek(18), clean: true },
-  { name: '2026/12-16/03-moving-blocks', clip_name: '2', sides: ['after'], after: { version: '0893e1d' }, level: 4129, query: 'level=4129&record=watch', length: 7, setup: seek(14), clean: true },
-  { name: '2026/12-16/03-moving-blocks', clip_name: '3', sides: ['after'], after: { version: '0893e1d' }, level: 4154, query: 'level=4154&record=watch', length: 6, setup: seek(4), clean: true },
+  { name: '2026/12-16/03-moving-blocks', clip_name: '2', fit: 750, sides: ['after'], after: { version: '0893e1d' }, level: 4129, query: 'level=4129&record=watch', length: 7, setup: seek(14), clean: true },
+  { name: '2026/12-16/03-moving-blocks', clip_name: '3', fit: 750, sides: ['after'], after: { version: '0893e1d' }, level: 4154, query: 'level=4154&record=watch', length: 6, setup: seek(4), clean: true },
   { name: '2026/12-16/04-smoke-and-fire', ...SIDE, level: 11601, length: 5, clean: true, view: { scale: 75, at: [-8, -6] } },
   { name: '2026/12-16/05-world-records', ...PAGE, density: 1.5, clip: [130, 20, 1020, 690], hide: [], query: 'level=943&record=race', from: 5, length: 9, run: true },
   { name: '2026/12-16/07-time-in-the-game', level: 943, width: 640, height: 400, density: 2, from: 12, run: true, css: '.rp-player, #levels-block { display: none !important }' },
