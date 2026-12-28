@@ -17,10 +17,10 @@
       :root {
         --paper: #f3f3f3 url('../web/images/background.png');
         --ink: #2b2f36; --soft: #6b7280; --line: #cfd4da; --blue: #1ea7f0; --blue-ink: #0b76b3;
-        --rail: 104px;  /* from the left of the page to the line of the year */
-        --gap: 34px;    /* from the line to the text, and to the year */
+        --rail: 224px;  /* from the left of the page to the line: the year, then the dates */
+        --gap: 34px;    /* from the line to the text, and to the dates */
         --row: 28px;    /* the year, the dot and the date: the same height, centered on each other */
-        --top: 16px;    /* from the top of the window to them */
+        --top: 26px;    /* from the top of the window to them, once they stay there */
       }
       *, ::before, ::after { box-sizing: border-box; }
       html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -30,7 +30,7 @@
       :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
       .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-      header, main, footer { width: min(900px, 100% - 48px); margin: 0 auto; }
+      header, main, footer { width: min(1020px, 100% - 48px); margin: 0 auto; }
       header { padding: 44px 0 40px calc(var(--rail) + var(--gap)); }
 
       /* The logo, with X-Moto's strawberry as its dot (web/style.css: units of 1/100 of the capitals) */
@@ -48,28 +48,25 @@
       nav a { padding: 3px 11px; border-radius: 13px; background: rgba(0, 0, 0, 0.05); color: #555; font-size: 13px; font-weight: 600; text-decoration: none; }
       nav a:hover { background: rgba(0, 0, 0, 0.09); color: #222; }
 
-      /* A year: its name stays at the top of its line while its days go by */
+      /* On the left of the line, the year and the dates: they go up with their changes,
+         and stay at the top, side by side, until the next one pushes them away */
       .year { display: flow-root; position: relative; padding-left: calc(var(--rail) + var(--gap)); padding-bottom: 56px; }
       .year::before { content: ""; position: absolute; left: var(--rail); top: calc(var(--row) / 2); bottom: 0; width: 2px; margin-left: -1px; background: linear-gradient(var(--line) calc(100% - 56px), transparent); }
-      .year-name { position: sticky; top: var(--top); float: left; width: var(--rail); margin-left: calc(-1 * (var(--rail) + var(--gap))); padding-right: var(--gap); font-size: 26px; font-weight: 700; line-height: 0; letter-spacing: -0.02em; text-align: right; }
+      .year-name { position: sticky; top: var(--top); float: left; margin-left: calc(-1 * (var(--rail) + var(--gap))); font-size: 26px; font-weight: 700; line-height: 0; letter-spacing: -0.02em; }
 
-      .day { position: relative; margin-bottom: 46px; }
+      .day { display: flow-root; position: relative; margin-bottom: 46px; }
       .day:last-child { margin-bottom: 0; }
-      /* (its date stays at the top too, with its dot, level with the year) */
-      h2 { position: sticky; top: 0; z-index: 2; margin: calc(-1 * var(--top)) -28px 6px; height: calc(var(--top) + var(--row) + 10px); padding: var(--top) 28px 0; background: var(--paper); font-size: 18px; line-height: 0; color: var(--blue-ink); }
+      h2 { position: sticky; top: var(--top); float: left; width: 150px; height: var(--row); margin: 0 0 0 calc(-150px - var(--gap)); padding-right: var(--gap); font-size: 16px; line-height: 0; text-align: right; white-space: nowrap; color: var(--blue-ink); transition: color 0.25s; }
       /* (the middle of the digits, 0.714em high, on the middle of the row: an empty box as high
          as their baseline is deep. A line-height would center them within a pixel, not the
          same one in every browser and on every screen) */
       .year-name::before, h2 time::before { content: ""; display: inline-block; height: calc(var(--row) / 2 + 0.357em); }
-      h2::before { content: ""; position: absolute; left: calc(28px - var(--gap) - 7px); top: calc(var(--top) + var(--row) / 2 - 7px); width: 14px; height: 14px; border: 3px solid #f3f3f3; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 2px var(--blue); }
+      h2::before { content: ""; position: absolute; left: calc(100% - 7px); top: calc(var(--row) / 2 - 7px); width: 14px; height: 14px; border: 3px solid #f3f3f3; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 2px var(--blue); transition: background 0.25s, box-shadow 0.25s; }
 
-      /* (a line and its shadow under the date, from the line of the year, once its changes go under it) */
-      h2::after { content: ""; position: absolute; left: calc(28px - var(--gap)); right: 0; top: calc(100% - 1px); height: 13px; opacity: 0; transition: opacity 0.15s; pointer-events: none;
-        background: linear-gradient(#c3c9d1 1px, transparent 1px), linear-gradient(rgba(20, 30, 45, 0.2), rgba(20, 30, 45, 0.07) 35%, transparent);
-        -webkit-mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
-      h2.over::after { opacity: 1; }
+      /* (the first title of a day, on the row of its date) */
+      article:first-child h3 { line-height: var(--row); }
 
-      article { margin-bottom: 34px; scroll-margin-top: 60px; }
+      article { margin-bottom: 34px; scroll-margin-top: var(--top); }
       article:last-child { margin-bottom: 0; }
       article.plain { margin-bottom: 22px; }
       h3 { margin: 0 0 4px; font-size: 21px; line-height: 1.25; letter-spacing: -0.01em; }
@@ -113,21 +110,32 @@
 
       footer { padding: 4px 0 60px calc(var(--rail) + var(--gap)); color: var(--soft); font-size: 14px; }
 
-      @media (max-width: 760px) {
+      @media (min-width: 861px) {
+        /* (only the date being read is lit) */
+        .live h2 { color: #7a818c; }
+        .live h2::before { background: #f3f3f3; box-shadow: 0 0 0 2px #b4bbc5; }
+        .live .now h2 { color: var(--blue-ink); }
+        .live .now h2::before { background: var(--blue); box-shadow: 0 0 0 2px var(--blue); }
+        /* (what leaves at the top fades out, over the line and what's on its left) */
+        main::before { content: ""; position: fixed; top: 0; z-index: 3; width: calc(var(--rail) + 12px); height: var(--top); background: var(--paper); -webkit-mask: linear-gradient(#000 20%, transparent); mask: linear-gradient(#000 20%, transparent); pointer-events: none; }
+      }
+
+      /* A phone or a small window: no room on the left, a bar at the top */
+      @media (max-width: 860px) {
         :root { --rail: 10px; --gap: 24px; --row: 30px; --top: 7px; }
         body { font-size: 16px; }
         header, main, footer { width: calc(100% - 32px); }
         header { padding: 26px 0 28px; }
         h1 { font-size: 36px; }
         .intro { font-size: 17px; }
-        /* (a bar at the top: the date on the left, the year on the right) */
-        .year-name { top: 0; z-index: 3; float: none; width: auto; height: calc(var(--row) + 2 * var(--top)); margin: 0 -16px calc(-1 * (var(--row) + var(--top))) calc(-1 * (var(--rail) + var(--gap) + 16px)); padding: var(--top) 16px 0; background: var(--paper); font-size: 20px; letter-spacing: 0; box-shadow: 0 1px 0 #c3c9d1, 0 3px 9px rgba(20, 30, 45, 0.16); }
+        /* (the date on the left of the bar, the year on its right) */
+        .year-name { top: 0; z-index: 3; float: none; width: auto; height: calc(var(--row) + 2 * var(--top)); margin: 0 -16px calc(-1 * (var(--row) + var(--top))) calc(-1 * (var(--rail) + var(--gap) + 16px)); padding: var(--top) 16px 0; background: var(--paper); font-size: 20px; letter-spacing: 0; text-align: right; box-shadow: 0 1px 0 #c3c9d1, 0 3px 9px rgba(20, 30, 45, 0.16); }
         .year::before { top: calc(var(--top) + var(--row) / 2); }
-        h2 { top: var(--top); z-index: 4; margin: 0 80px 12px 0; height: var(--row); padding: 0; background: none; font-size: 20px; }
-        h2::after { display: none; } /* (the bar has its own) */
+        .day { display: block; }
+        h2 { z-index: 4; float: none; width: auto; margin: 0 80px 12px 0; padding: 0; font-size: 20px; text-align: left; }
         h2::before { left: calc(-1 * var(--gap) - 7px); top: calc(var(--row) / 2 - 7px); }
         article { scroll-margin-top: calc(var(--top) + var(--row) + 12px); }
-        h3 { font-size: 20px; } .plain h3 { font-size: 18px; }
+        h3, article:first-child h3 { font-size: 20px; line-height: 1.25; } .plain h3, .plain:first-child h3 { font-size: 18px; }
         .commits, article .commits { font-size: 12px; }
         .pair, .figures { grid-template-columns: 1fr; }
         .figures > * { grid-column: 1; }
@@ -1384,18 +1392,21 @@
         show() // (the browser keeps its value after a reload)
       })
 
-      // The line under a date: its changes go under it
-      var days = [...document.querySelectorAll('.day')].map(function(day) { return { date: day.querySelector('h2'), changes: day.querySelector('.changes') } })
-      var asked = false
-      var show_lines = function() {
+      // The date being read: the last one that got near its place at the top
+      var days  = [...document.querySelectorAll('.day')], now = null, asked = false
+      var light = function() {
         asked = false
-        var over = days.map(function(day) { return day.changes.getBoundingClientRect().top < day.date.getBoundingClientRect().bottom })
-        days.forEach(function(day, i) { day.date.classList.toggle('over', over[i]) })
+        var day = days.filter(function(day) { return day.getBoundingClientRect().top < 96 }).pop() || days[0]
+        if (day == now) return
+        if (now) now.classList.remove('now')
+        now = day
+        now.classList.add('now')
       }
-      var ask_lines = function() { if (!asked) { asked = true; requestAnimationFrame(show_lines) } }
-      addEventListener('scroll', ask_lines, { passive: true })
-      addEventListener('resize', ask_lines)
-      ask_lines()
+      var ask_light = function() { if (!asked) { asked = true; requestAnimationFrame(light) } }
+      addEventListener('scroll', ask_light, { passive: true })
+      addEventListener('resize', ask_light)
+      light()
+      document.querySelector('main').classList.add('live')
 
       // The videos of a figure play together while it's on the screen, then
       // start again together. A click pauses them
@@ -1425,6 +1436,7 @@
             if (loaded) return
             loaded = true
             videos.forEach(function(video) { video.poster = video.dataset.poster; video.preload = 'auto'; video.src = video.dataset.src })
+            update() // (already on the screen, after a jump: play was asked before the file was set)
           },
           show: function(now) { visible = now; update() }
         }
