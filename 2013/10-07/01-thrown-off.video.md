@@ -16,4 +16,4 @@ When his head hits the ground, the rider lets go of the bike and tumbles on his 
 
 **Version:** `668a86f`
 
-A failed loop or a backwards fall on level 1: the rider hits the ground and leaves the bike. Played once at normal speed, once slowed down.
+A failed loop or a backwards fall on level 1: the rider hits the ground and leaves the bike. The keys are released at the impact.

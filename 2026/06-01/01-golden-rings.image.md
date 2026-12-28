@@ -2,7 +2,7 @@
 
 ## Summary
 
-Levels can replace the images of the theme. In [Green Hill Zone Act 1](https://xmoto.io/?level=943), the strawberries become Sonic's rings.
+Levels can replace the images of the theme. In [Green Hill Zone Act 1](https://xmoto.io/?level=943), the strawberries become [Sonic's rings](https://en.wikipedia.org/wiki/Green_Hill_Zone).
 
 ## Commits
 

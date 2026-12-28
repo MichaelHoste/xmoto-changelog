@@ -2,7 +2,7 @@
 
 ## Summary
 
-Eject the rider with E and he lets out the most famous scream of cinema. (The key left in December: it doesn't exist in X-Moto.)
+Eject the rider with E and he lets out [the most famous scream of cinema](https://en.wikipedia.org/wiki/Wilhelm_scream). (The key left in December: it doesn't exist in X-Moto.)
 
 ## Commits
 

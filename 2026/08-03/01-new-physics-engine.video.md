@@ -2,7 +2,7 @@
 
 ## Summary
 
-The bike moves to a modern engine (Planck.js). The game no longer freezes on some complicated levels.
+The bike moves to a modern engine, [Planck.js](https://piqnt.com/planck.js/). The game no longer freezes on some complicated levels.
 
 ## Commits
 

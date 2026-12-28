@@ -2,7 +2,7 @@
 
 ## Summary
 
-Balls roll, bricks fall and bridges swing: 51 levels have blocks with their own physics.
+Balls roll, bricks fall and bridges swing: 51 levels have blocks with their own physics, X-Moto's [Chipmunk](https://github.com/slembcke/Chipmunk2D).
 
 ## Commits
 

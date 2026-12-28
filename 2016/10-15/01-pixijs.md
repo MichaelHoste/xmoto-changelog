@@ -2,7 +2,7 @@
 
 ## Summary
 
-All the drawing moves to PixiJS, which uses the graphics card: the game is smoother and the ground, the grass and the sky are drawn in a new way.
+All the drawing moves to [PixiJS](https://pixijs.com), which uses the graphics card: the game is smoother and the ground, the grass and the sky are drawn in a new way.
 
 ## Commits
 

@@ -2,7 +2,7 @@
 
 ## Summary
 
-Day one: a web page reads an original X-Moto level and draws its ground, its sky and its signs. The green lines are the first physics. There is no bike yet.
+Day one: a web page reads an original [X-Moto](https://xmoto.org) level and draws its ground, its sky and its signs. The green lines are the first physics. There is no bike yet.
 
 ## Commits
 

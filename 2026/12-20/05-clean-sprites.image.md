@@ -2,7 +2,7 @@
 
 ## Summary
 
-Some houses sank by half a meter, and faint squares surrounded a few images. Both are fixed, with the current theme of xmoto.org.
+Some houses sank by half a meter, and faint squares surrounded a few images. Both are fixed, with the current theme of [xmoto.org](https://xmoto.org).
 
 ## Commits
 

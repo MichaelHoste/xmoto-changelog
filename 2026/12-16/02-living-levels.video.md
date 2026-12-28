@@ -2,7 +2,7 @@
 
 ## Summary
 
-Many X-Moto levels contain small programs that open doors, move platforms or turn the level into another game. They all work now, with their messages, checkpoints and music. Try [level 11600](https://xmoto.io/?level=11600).
+Many X-Moto levels contain small programs, written in [Lua](https://www.lua.org), that open doors, move platforms or turn the level into another game. They all work now, with their messages, checkpoints and music. Try [level 11600](https://xmoto.io/?level=11600).
 
 ## Commits
 

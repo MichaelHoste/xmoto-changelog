@@ -2,7 +2,7 @@
 
 ## Summary
 
-The world records of 3,315 levels are one click away: watch the run, or race its ghost. You can also drop your own X-Moto replays (.rpl) on the page.
+The [world records](https://xmoto.org) of 3,315 levels are one click away: watch the run, or race its ghost. You can also drop your own X-Moto replays (.rpl) on the page.
 
 ## Commits
 

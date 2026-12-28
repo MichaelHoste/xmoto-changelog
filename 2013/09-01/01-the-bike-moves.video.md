@@ -2,7 +2,7 @@
 
 ## Summary
 
-Two wheels, a frame, and it rides. The next day it also worked in Firefox.
+Two wheels, a frame, and it rides, even if the front wheel is still loose. The next day it also worked in Firefox.
 
 ## Commits
 
@@ -28,4 +28,4 @@ Two wheels, a frame, and it rides. The next day it also worked in Firefox.
 
 **Version:** `0ca96cf`
 
-The bike without a rider accelerates on the first slopes. Let it tip over: it's funny and true to the time. About 8 seconds.
+The bike without a rider goes forward up to the step, back, and forward again, 8 seconds, with the key repetition of a real keyboard. The front wheel moves a little on its own: it's the game of the time ("lean back" pushed this wheel directly, so it isn't used).

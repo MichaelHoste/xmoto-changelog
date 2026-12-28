@@ -2,7 +2,7 @@
 
 ## Summary
 
-After years of sleep, XMoto runs on today's tools (PixiJS 8) and the levels with a lot of grass are far faster. A beaten ghost no longer stays frozen on the screen.
+After years of sleep, XMoto runs on today's tools ([PixiJS](https://pixijs.com) 8) and the levels with a lot of grass are far faster. A beaten ghost no longer stays frozen on the screen.
 
 ## Commits
 

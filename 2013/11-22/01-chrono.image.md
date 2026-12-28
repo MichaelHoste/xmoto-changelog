@@ -2,7 +2,7 @@
 
 ## Summary
 
-The time of your run is displayed. It starts when the level is loaded, and soon counts the hundredths (thanks to Nicolas Adenis-Lamarre, one of the authors of X-Moto).
+The time of your run is displayed. It starts when the level is loaded, and soon counts the hundredths (thanks to Nicolas Adenis-Lamarre, one of the authors of [X-Moto](https://xmoto.org)).
 
 ## Commits
 

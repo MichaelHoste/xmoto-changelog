@@ -2,7 +2,7 @@
 
 ## Summary
 
-The big day. No more general physics engine: the bike runs on X-Moto's own code, translated line by line and checked against the original to the last digit. It rides exactly like the real game.
+The big day. No more general physics engine: the bike runs on [X-Moto's own code](https://github.com/xmoto/xmoto), translated line by line and checked against the original to the last digit. It rides exactly like the real game.
 
 ## Commits
 

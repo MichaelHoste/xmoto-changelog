@@ -2,7 +2,7 @@
 
 ## Summary
 
-The U key shows the skeleton of the game, like X-Moto's own ugly mode. A contribution of Nicolas Adenis-Lamarre, one of the authors of X-Moto. It was removed in 2014.
+The U key shows the skeleton of the game, like X-Moto's own ugly mode. A contribution of Nicolas Adenis-Lamarre, one of the authors of X-Moto. In March 2014, the better [debug mode](#2014-03-23-debug-mode) replaced it.
 
 ## Commits
 

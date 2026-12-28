@@ -33,4 +33,4 @@ The swing arm and the fork are drawn, and follow the wheels when the suspension 
 **Before:** `a720307`<br>
 **After:** `29299b7`
 
-The bike at rest on flat ground, very close (zoom on the wheels). Before: floating wheels. After: both axles.
+The bike at rest on flat ground, very close (zoom on the wheels). Before: floating wheels. After: both axles. Both sides enlarged the same way.

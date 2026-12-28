@@ -13,9 +13,10 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 
 const list    = (dir) => fs.readdirSync(dir).filter((name) => !name.startsWith('.')).sort();
 const escape  = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-// (a link to a level opens the game this page belongs to, wherever it is)
+// (a link to a level opens the game this page belongs to, wherever it is; one to
+// another site, a new tab; "#2014-03-23-debug-mode": another change)
 const link    = (url) => url.startsWith('https://xmoto.io/?') ? url.replace('https://xmoto.io/', '../') : url;
-const inline  = (text) => escape(text).replace(/\[([^\]]+)\]\(([^)]+)\)/g, (all, label, url) => `<a href="${link(url)}">${label}</a>`);
+const inline  = (text) => escape(text).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[([^\]]+)\]\(([^)]+)\)/g, (all, label, url) => `<a href="${link(url)}"${/^https?:/.test(link(url)) ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`);
 const section = (text, name) => (text.match(new RegExp(`\\n## ${name}\\n\\n([\\s\\S]*?)(?=\\n## |$)`)) || [])[1];
 
 // The size of a WebP image (its header: lossy, lossless or extended)

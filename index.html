@@ -44,6 +44,10 @@
 
       h1 { margin: 22px 0 6px; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; }
       .intro { margin: 0; max-width: 34em; color: var(--soft); font-size: 17px; }
+      .play { white-space: nowrap; text-decoration: none; }
+      .play span { text-decoration: underline; text-decoration-color: rgba(11, 118, 179, 0.35); }
+      .play:hover span { text-decoration-color: currentColor; }
+      .play svg { width: 0.56em; margin: 0 0.3em 0 0.1em; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; } /* (rounded corners, on the baseline of the text) */
       nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
       nav a { padding: 3px 11px; border-radius: 13px; background: rgba(0, 0, 0, 0.05); color: #555; font-size: 13px; font-weight: 600; text-decoration: none; }
       nav a:hover { background: rgba(0, 0, 0, 0.09); color: #222; }
@@ -74,6 +78,7 @@
       h3 a { color: inherit; text-decoration: none; }
       h3 a:hover { color: var(--blue-ink); }
       article p { margin: 0; max-width: 40em; }
+      article code { padding: 1px 5px; border-radius: 4px; background: rgba(0, 0, 0, 0.06); font: 0.88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
       article .commits { max-width: none; margin-top: 6px; font: 11px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
       .commits a { margin-right: 5px; color: #7b828c; text-decoration-color: transparent; }
       .commits a:hover { color: var(--blue-ink); text-decoration-color: currentColor; }
@@ -150,7 +155,7 @@
     <header>
       <a class="logo" href="../" title="Play"><img src="../web/images/logo.svg" alt="XMoto.io"><span aria-hidden="true"></span></a>
       <h1>Changelog</h1>
-      <p class="intro">Everything you can see, hear or feel that changed in the game, since the first wheel rolled in a browser in 2013.</p>
+      <p class="intro">This project started in 2013 and became, in 2026, a web and mobile port of <a href="https://xmoto.org" target="_blank" rel="noopener">X-Moto</a> that you can <a class="play" href="../"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M1.5 1.5v9L8.5 6z"/></svg><span>play here</span></a>. This is the complete list of its changes.</p>
       <nav aria-label="Years">
       <a href="#2026">2026</a>
       <a href="#2019">2019</a>
@@ -211,7 +216,7 @@
 <div class="changes">
 <article id="2026-12-23-xmoto-io" class="plain">
 <h3><a href="#2026-12-23-xmoto-io">Welcome to xmoto.io</a></h3>
-<p>The game has its own home: <a href="https://xmoto.io">xmoto.io</a>. The older versions can still be played on <a href="https://js.xmoto.io">js.xmoto.io</a>.</p>
+<p>The game has its own home: <a href="https://xmoto.io" target="_blank" rel="noopener">xmoto.io</a>. The older versions can still be played on <a href="https://js.xmoto.io" target="_blank" rel="noopener">js.xmoto.io</a>.</p>
 
 <p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/ec5cdc35e35b114eaada90445b351f722b6b237e" title="XMoto.io: its own repository (github.com/MichaelHoste/xmoto.io) and address (xmoto.io)" target="_blank" rel="noopener">ec5cdc3</a></p>
 </article>
@@ -283,7 +288,7 @@
 </article>
 <article id="2026-12-20-clean-sprites">
 <h3><a href="#2026-12-20-clean-sprites">Cleaner decorations</a></h3>
-<p>Some houses sank by half a meter, and faint squares surrounded a few images. Both are fixed, with the current theme of xmoto.org.</p>
+<p>Some houses sank by half a meter, and faint squares surrounded a few images. Both are fixed, with the current theme of <a href="https://xmoto.org" target="_blank" rel="noopener">xmoto.org</a>.</p>
 <figure class="slider" style="--ratio: 1.6000"><div class="side"><img src="2026/12-20/05-clean-sprites.before.webp" width="1536" height="960" alt="Cleaner decorations: Before" loading="lazy" decoding="async"></div><div class="side after"><img src="2026/12-20/05-clean-sprites.after.webp" width="1536" height="960" alt="Cleaner decorations: After" loading="lazy" decoding="async"></div><span class="label">Before</span><span class="label after">After</span><span class="handle" aria-hidden="true"></span><input type="range" min="0" max="100" step="0.1" value="50" aria-label="Before or After"></figure>
 <p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/0f570009e9247afc54b79b01d6ca8d01d0cb72f8" title="Remove dead code; data/ like X-Moto's bin/ (sounds in Textures/Sounds, original Riders names read from the theme's BikerPart sprites), the current Modern theme of xmoto.org" target="_blank" rel="noopener">0f57000</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/eebbe1ea26e39835ffb8d87f1c1217abc4a72a03" title="Sprite sizes and centers of 0 in the theme kept, like X-Moto: home01 of level 4206 was drawn half a meter too low" target="_blank" rel="noopener">eebbe1e</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/e6ed9295f651039a9a73cbac20b5bf2bf223934c" title="X-Moto's alpha test for the sprites of the level, made at the load of their textures; X-Moto's checkball frames back" target="_blank" rel="noopener">e6ed929</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/1764808b1d8e2e73e49043b8a88f471042d3dc46" title="The alpha test of the level's sprites in Assets#sprite_texture: shorter calls, no AlphaTest class" target="_blank" rel="noopener">1764808</a></p>
 </article>
@@ -351,6 +356,12 @@
 <p>Lighter key hints, a × to clear the filter of the levels, and smaller messages on a phone.</p>
 
 <p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/fecaa8ef26046d0c03f149d000577c0c4d140eb2" title="List of levels: a × clears the filter" target="_blank" rel="noopener">fecaa8e</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/8654bfc64aa06f5159fe334059bed83b5957fb82" title="Messages: smaller on a phone (16px, lines stacked in pixels, those of the script above the controls), the time difference smaller and in its own place; the WR name cut with an ellipsis" target="_blank" rel="noopener">8654bfc</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/3c8d05f3fbe2e463e77ba7f1cd0e3fce8a7e98df" title="List of levels: the filter 100ms after the typing; logo: the strawberry turns and the logo brightens only under the mouse" target="_blank" rel="noopener">3c8d05f</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/daed6cbe68c5c5d5a577e9a2eb4a5508dc98571d" title="Flat key hints; remove the screen capture, PT Serif, Universal Analytics, lodash, purl and Stats.js" target="_blank" rel="noopener">daed6cb</a></p>
+</article>
+<article id="2026-12-19-debug-view">
+<h3><a href="#2026-12-19-debug-view">A debug mode like X-Moto's</a></h3>
+<p>The <a href="#2014-03-23-debug-mode">debug mode</a> now draws exactly what the bike touches: the lines under the wheels and the strawberries, wreckers and flowers with their real size. <a href="../?level=1010&amp;debug=true&amp;debug_physics=true">Try it</a>.</p>
+<figure class="slider" style="--ratio: 1.6000"><div class="side"><img src="2026/12-19/08-debug-view.before.webp" width="960" height="600" alt="A debug mode like X-Moto's: Normal" loading="lazy" decoding="async"></div><div class="side after"><img src="2026/12-19/08-debug-view.after.webp" width="960" height="600" alt="A debug mode like X-Moto's: Debug" loading="lazy" decoding="async"></div><span class="label">Normal</span><span class="label after">Debug</span><span class="handle" aria-hidden="true"></span><input type="range" min="0" max="100" step="0.1" value="50" aria-label="Normal or Debug"></figure>
+<p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/423c2a50fa89acd8946023301f5af9320030b8c2" title="Improve debug mode representation for Circle physics shapes" target="_blank" rel="noopener">423c2a5</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/04dfabc78a9415ed7ff4bf86c1e82991d1647f98" title="Extract physics drawing in debug context =&gt; `PhysicsDrawingService`" target="_blank" rel="noopener">04dfabc</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/ee0a0c928b07de1b0f5906144cc7caaf2a7773ac" title="Remove Planck.js and poly-decomp: the debug view draws the collision lines and the entities like X-Moto, our own AABB" target="_blank" rel="noopener">ee0a0c9</a></p>
 </article>
 </div>
 </section>
@@ -459,20 +470,20 @@
 <div class="changes">
 <article id="2026-12-16-original-physics">
 <h3><a href="#2026-12-16-original-physics">The original physics</a></h3>
-<p>The big day. No more general physics engine: the bike runs on X-Moto's own code, translated line by line and checked against the original to the last digit. It rides exactly like the real game.</p>
+<p>The big day. No more general physics engine: the bike runs on <a href="https://github.com/xmoto/xmoto" target="_blank" rel="noopener">X-Moto's own code</a>, translated line by line and checked against the original to the last digit. It rides exactly like the real game.</p>
 <figure class="pair" style="--ratio: 1.3333"><div class="side"><video data-src="2026/12-16/01-original-physics.before.mp4" data-poster="2026/12-16/01-original-physics.before.poster.webp" width="800" height="600" aria-label="The original physics: Before" muted playsinline preload="none"></video><span class="label">Before</span></div><div class="side"><video data-src="2026/12-16/01-original-physics.after.mp4" data-poster="2026/12-16/01-original-physics.after.poster.webp" width="800" height="600" aria-label="The original physics: After" muted playsinline preload="none"></video><span class="label after">After</span></div></figure>
 <p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/26f443343746124ed70d0e2c1026b7de8a5e9c01" title="Original X-Moto physics, camera, Lua scripts and level features" target="_blank" rel="noopener">26f4433</a></p>
 </article>
 <article id="2026-12-16-living-levels">
 <h3><a href="#2026-12-16-living-levels">Levels come alive</a></h3>
-<p>Many X-Moto levels contain small programs that open doors, move platforms or turn the level into another game. They all work now, with their messages, checkpoints and music. Try <a href="../?level=11600">level 11600</a>.</p>
+<p>Many X-Moto levels contain small programs, written in <a href="https://www.lua.org" target="_blank" rel="noopener">Lua</a>, that open doors, move platforms or turn the level into another game. They all work now, with their messages, checkpoints and music. Try <a href="../?level=11600">level 11600</a>.</p>
 <div class="figures"><figure class="shot" style="--ratio: 1.6000"><video data-src="2026/12-16/02-living-levels.mp4" data-poster="2026/12-16/02-living-levels.poster.webp" width="960" height="600" aria-label="Levels come alive" muted playsinline preload="none"></video></figure>
 <figure class="shot" style="--ratio: 1.6000"><video data-src="2026/12-16/02-living-levels.2.mp4" data-poster="2026/12-16/02-living-levels.2.poster.webp" width="960" height="600" aria-label="Levels come alive" muted playsinline preload="none"></video></figure></div>
 <p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/26f443343746124ed70d0e2c1026b7de8a5e9c01" title="Original X-Moto physics, camera, Lua scripts and level features" target="_blank" rel="noopener">26f4433</a></p>
 </article>
 <article id="2026-12-16-moving-blocks">
 <h3><a href="#2026-12-16-moving-blocks">Blocks you can push</a></h3>
-<p>Balls roll, bricks fall and bridges swing: 51 levels have blocks with their own physics.</p>
+<p>Balls roll, bricks fall and bridges swing: 51 levels have blocks with their own physics, X-Moto's <a href="https://github.com/slembcke/Chipmunk2D" target="_blank" rel="noopener">Chipmunk</a>.</p>
 <div class="figures"><figure class="shot" style="--ratio: 1.6000"><video data-src="2026/12-16/03-moving-blocks.mp4" data-poster="2026/12-16/03-moving-blocks.poster.webp" width="960" height="600" aria-label="Blocks you can push" muted playsinline preload="none"></video></figure>
 <figure class="shot" style="--ratio: 1.6000"><video data-src="2026/12-16/03-moving-blocks.2.mp4" data-poster="2026/12-16/03-moving-blocks.2.poster.webp" width="960" height="600" aria-label="Blocks you can push" muted playsinline preload="none"></video></figure>
 <figure class="shot" style="--ratio: 1.6000"><video data-src="2026/12-16/03-moving-blocks.3.mp4" data-poster="2026/12-16/03-moving-blocks.3.poster.webp" width="960" height="600" aria-label="Blocks you can push" muted playsinline preload="none"></video></figure></div>
@@ -486,7 +497,7 @@
 </article>
 <article id="2026-12-16-world-records">
 <h3><a href="#2026-12-16-world-records">Watch and race the world records</a></h3>
-<p>The world records of 3,315 levels are one click away: watch the run, or race its ghost. You can also drop your own X-Moto replays (.rpl) on the page.</p>
+<p>The <a href="https://xmoto.org" target="_blank" rel="noopener">world records</a> of 3,315 levels are one click away: watch the run, or race its ghost. You can also drop your own X-Moto replays (.rpl) on the page.</p>
 <figure class="shot" style="--ratio: 1.4783"><video data-src="2026/12-16/05-world-records.mp4" data-poster="2026/12-16/05-world-records.poster.webp" width="1530" height="1035" aria-label="Watch and race the world records" muted playsinline preload="none"></video></figure>
 <p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/bbd75c0415cae151248c4bf9a1dbe7be67dfec91" title="Official X-Moto replays (.rpl) and world-record check" target="_blank" rel="noopener">bbd75c0</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/8b45a32a750c70db3aa48a9b8866060fb74f6f34" title="World record of each level: watch it or race it" target="_blank" rel="noopener">8b45a32</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/d7734040f5d05777506646b1c14018370a381dea" title="World record above the game, with outlined buttons" target="_blank" rel="noopener">d773404</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/3f997ba30d2dc0bf760b162c8419ea6af9e868d8" title="World record: long player names cut with an ellipsis" target="_blank" rel="noopener">3f997ba</a></p>
 </article>
@@ -560,7 +571,7 @@
 <div class="changes">
 <article id="2026-09-04-wilhelm-scream" class="plain">
 <h3><a href="#2026-09-04-wilhelm-scream">The Wilhelm scream</a></h3>
-<p>Eject the rider with E and he lets out the most famous scream of cinema. (The key left in December: it doesn't exist in X-Moto.)</p>
+<p>Eject the rider with E and he lets out <a href="https://en.wikipedia.org/wiki/Wilhelm_scream" target="_blank" rel="noopener">the most famous scream of cinema</a>. (The key left in December: it doesn't exist in X-Moto.)</p>
 
 <p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/f1baaf9c51872284f5cd59970ce2fa5ca4bf19bc" title="Add `WilhelmScream` when ejecting rider" target="_blank" rel="noopener">f1baaf9</a></p>
 </article>
@@ -616,7 +627,7 @@
 <div class="changes">
 <article id="2026-08-03-new-physics-engine">
 <h3><a href="#2026-08-03-new-physics-engine">A new physics engine</a></h3>
-<p>The bike moves to a modern engine (Planck.js). The game no longer freezes on some complicated levels.</p>
+<p>The bike moves to a modern engine, <a href="https://piqnt.com/planck.js/" target="_blank" rel="noopener">Planck.js</a>. The game no longer freezes on some complicated levels.</p>
 <figure class="pair" style="--ratio: 1.3333"><div class="side"><video data-src="2026/08-03/01-new-physics-engine.before.mp4" data-poster="2026/08-03/01-new-physics-engine.before.poster.webp" width="800" height="600" aria-label="A new physics engine: Before" muted playsinline preload="none"></video><span class="label">Before</span></div><div class="side"><video data-src="2026/08-03/01-new-physics-engine.after.mp4" data-poster="2026/08-03/01-new-physics-engine.after.poster.webp" width="800" height="600" aria-label="A new physics engine: After" muted playsinline preload="none"></video><span class="label after">After</span></div></figure>
 <p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/912f53114d3d21147afd5e629361390f79d2ab50" title="Physics migration from Box2DWeb to Planck.js (#16)" target="_blank" rel="noopener">912f531</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/423c2a50fa89acd8946023301f5af9320030b8c2" title="Improve debug mode representation for Circle physics shapes" target="_blank" rel="noopener">423c2a5</a></p>
 </article>
@@ -824,7 +835,7 @@
 <div class="changes">
 <article id="2026-06-01-golden-rings">
 <h3><a href="#2026-06-01-golden-rings">Rings instead of strawberries</a></h3>
-<p>Levels can replace the images of the theme. In <a href="../?level=943">Green Hill Zone Act 1</a>, the strawberries become Sonic's rings.</p>
+<p>Levels can replace the images of the theme. In <a href="../?level=943">Green Hill Zone Act 1</a>, the strawberries become <a href="https://en.wikipedia.org/wiki/Green_Hill_Zone" target="_blank" rel="noopener">Sonic's rings</a>.</p>
 <figure class="slider" style="--ratio: 1.5813"><div class="side"><img src="2026/06-01/01-golden-rings.before.webp" width="1518" height="960" alt="Rings instead of strawberries: Before" loading="lazy" decoding="async"></div><div class="side after"><img src="2026/06-01/01-golden-rings.after.webp" width="1518" height="960" alt="Rings instead of strawberries: After" loading="lazy" decoding="async"></div><span class="label">Before</span><span class="label after">After</span><span class="handle" aria-hidden="true"></span><input type="range" min="0" max="100" step="0.1" value="50" aria-label="Before or After"></figure>
 <p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/024f9b870d21a59479df069fd52a37d9e3d5c8fa" title="Rename layer_offsets to layers" target="_blank" rel="noopener">024f9b8</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/cb04f0cf713f573895f0f9c80998bc79f170ec80" title="Some stuff" target="_blank" rel="noopener">cb04f0c</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/a9d45e5d4eafb4d71fa8d2363da39953ca10adce" title="Add theme replacements (visible on the rings of level 943) : http://localhost:3001/?level=943&amp;debug=true" target="_blank" rel="noopener">a9d45e5</a></p>
 </article>
@@ -846,7 +857,7 @@
 <div class="changes">
 <article id="2026-05-30-the-revival" class="plain">
 <h3><a href="#2026-05-30-the-revival">The game wakes up</a></h3>
-<p>After years of sleep, XMoto runs on today's tools (PixiJS 8) and the levels with a lot of grass are far faster. A beaten ghost no longer stays frozen on the screen.</p>
+<p>After years of sleep, XMoto runs on today's tools (<a href="https://pixijs.com" target="_blank" rel="noopener">PixiJS</a> 8) and the levels with a lot of grass are far faster. A beaten ghost no longer stays frozen on the screen.</p>
 
 <p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/2fa52bfb76a198c38e1be5f1d2f8d7cbefdc89e4" title="Fix performance issues (edges with masking, replaced by `beginTextureFill`) (#11)" target="_blank" rel="noopener">2fa52bf</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/3b663e4e5ca8314076a8bf69707869d89eddad5f" title="Same optimization as edges but for blocks (not so critical but free optimization)" target="_blank" rel="noopener">3b663e4</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/acdede153bedfd82a7e6379f129b38575483cb6d" title="Bump PixiJS to 7 + add Lodash (code readability is important) + improve moto/rider textures constants for consistency" target="_blank" rel="noopener">acdede1</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/293f6d1ef5706ef0e2b85b9018135777a3c13495" title="PixiJS 8 + CoffeeScript 2 + code adaptation" target="_blank" rel="noopener">293f6d1</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/2668a972a4fbdb25602179457e2149bae791c3c5" title="Several improvements" target="_blank" rel="noopener">2668a97</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/b0da92c6f05c8dae36b359470f5d34586bb586d8" title="Missing commit" target="_blank" rel="noopener">b0da92c</a></p>
 </article>
@@ -862,7 +873,7 @@
 <div class="changes">
 <article id="2019-06-08-back-for-a-weekend" class="plain">
 <h3><a href="#2019-06-08-back-for-a-weekend">Back for a weekend</a></h3>
-<p>PixiJS is up to date, and every browser gets the same drawing.</p>
+<p><a href="https://pixijs.com" target="_blank" rel="noopener">PixiJS</a> is up to date, and every browser gets the same drawing.</p>
 
 <p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/e8d41d94d49830547a91313c782a838a06175b8b" title="Update docs and dependencies, update pixijs 3 to 5, same render for everything," target="_blank" rel="noopener">e8d41d9</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/f12184b9e55a1d76713e58fcbffcca2eae52d8a0" title="optimize debug physics mode" target="_blank" rel="noopener">f12184b</a></p>
 </article>
@@ -889,7 +900,7 @@
 <div class="changes">
 <article id="2016-10-15-pixijs" class="plain">
 <h3><a href="#2016-10-15-pixijs">Drawn by the graphics card</a></h3>
-<p>All the drawing moves to PixiJS, which uses the graphics card: the game is smoother and the ground, the grass and the sky are drawn in a new way.</p>
+<p>All the drawing moves to <a href="https://pixijs.com" target="_blank" rel="noopener">PixiJS</a>, which uses the graphics card: the game is smoother and the ground, the grass and the sky are drawn in a new way.</p>
 
 <p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/1df8102f4150a28b609c46279f5b32b183c722cb" title="Replace HTML5 canvas2D with Pixijs (#9)" target="_blank" rel="noopener">1df8102</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/f61a285974d0a5d66eb3fcb2d71210f97f8c0842" title="browser detection and optimisation" target="_blank" rel="noopener">f61a285</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/6132f670c04b65778d0e6d454e216afdfdda4025" title="debug issue with async load of levels" target="_blank" rel="noopener">6132f67</a></p>
 </article>
@@ -969,6 +980,12 @@
 <p>Moon gravity, giant wheels, endless power: a panel changes every value of the physics, and the address of the page keeps your settings.</p>
 <figure class="pair" style="--ratio: 1.3333"><div class="side"><video data-src="2014/03-23/02-play-with-the-physics.before.mp4" data-poster="2014/03-23/02-play-with-the-physics.before.poster.webp" width="800" height="600" aria-label="Play with the physics: Giant wheel" muted playsinline preload="none"></video><span class="label">Giant wheel</span></div><div class="side"><video data-src="2014/03-23/02-play-with-the-physics.after.mp4" data-poster="2014/03-23/02-play-with-the-physics.after.poster.webp" width="800" height="600" aria-label="Play with the physics: Moon gravity" muted playsinline preload="none"></video><span class="label after">Moon gravity</span></div></figure>
 <p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/ec346db7a9d5c3735224ccded90f8a09b0624d68" title="parameters in URL to modify constants, constants for acceleration and biker force, refactoring" target="_blank" rel="noopener">ec346db</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/9d7ecfbc4d0afc81ddae1a5ccf052c5761e8f68f" title="constants for ground" target="_blank" rel="noopener">9d7ecfb</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/2bdf5a419ecbf0e33053e765ea28d0d17379eaa8" title="special debug mode to change constants visually" target="_blank" rel="noopener">2bdf5a4</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/d7e28df9b9ed80aa139fc8efff1f2f7910005b48" title="improve design of debug mode" target="_blank" rel="noopener">d7e28df</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/73e9c9e7a76fc47af5c9a46498dc1dba1855097b" title="README and more infos about the parameters" target="_blank" rel="noopener">73e9c9e</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/9778f20034e19289531b3e51ad97361250265419" title="debug design for mozilla (and small stuff to fix in the debug console)" target="_blank" rel="noopener">9778f20</a></p>
+</article>
+<article id="2014-03-23-debug-mode">
+<h3><a href="#2014-03-23-debug-mode">The debug mode</a></h3>
+<p>With <code>debug=true</code> in its address, the game shows what its physics sees: the lines of the ground, the wheels, the limbs of the rider. It takes over from the <a href="#2013-11-25-ugly-mode">ugly mode</a>, and <a href="#2026-12-19-debug-view">got better in 2026</a>.</p>
+<figure class="slider" style="--ratio: 1.6000"><div class="side"><video data-src="2014/03-23/03-debug-mode.before.mp4" data-poster="2014/03-23/03-debug-mode.before.poster.webp" width="960" height="600" aria-label="The debug mode: Normal" muted playsinline preload="none"></video></div><div class="side after"><video data-src="2014/03-23/03-debug-mode.after.mp4" data-poster="2014/03-23/03-debug-mode.after.poster.webp" width="960" height="600" aria-label="The debug mode: Debug" muted playsinline preload="none"></video></div><span class="label">Normal</span><span class="label after">Debug</span><span class="handle" aria-hidden="true"></span><input type="range" min="0" max="100" step="0.1" value="50" aria-label="Normal or Debug"></figure>
+<p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/2bdf5a419ecbf0e33053e765ea28d0d17379eaa8" title="special debug mode to change constants visually" target="_blank" rel="noopener">2bdf5a4</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/d7e28df9b9ed80aa139fc8efff1f2f7910005b48" title="improve design of debug mode" target="_blank" rel="noopener">d7e28df</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/9778f20034e19289531b3e51ad97361250265419" title="debug design for mozilla (and small stuff to fix in the debug console)" target="_blank" rel="noopener">9778f20</a></p>
 </article>
 </div>
 </section>
@@ -1093,7 +1110,7 @@
 <div class="changes">
 <article id="2013-11-25-ugly-mode">
 <h3><a href="#2013-11-25-ugly-mode">The &quot;ugly&quot; mode</a></h3>
-<p>The U key shows the skeleton of the game, like X-Moto's own ugly mode. A contribution of Nicolas Adenis-Lamarre, one of the authors of X-Moto. It was removed in 2014.</p>
+<p>The U key shows the skeleton of the game, like X-Moto's own ugly mode. A contribution of Nicolas Adenis-Lamarre, one of the authors of X-Moto. In March 2014, the better <a href="#2014-03-23-debug-mode">debug mode</a> replaced it.</p>
 <figure class="slider" style="--ratio: 1.6667"><div class="side"><img src="2013/11-25/01-ugly-mode.before.webp" width="1000" height="600" alt="The &quot;ugly&quot; mode: Normal" loading="lazy" decoding="async"></div><div class="side after"><img src="2013/11-25/01-ugly-mode.after.webp" width="1000" height="600" alt="The &quot;ugly&quot; mode: Ugly" loading="lazy" decoding="async"></div><span class="label">Normal</span><span class="label after">Ugly</span><span class="handle" aria-hidden="true"></span><input type="range" min="0" max="100" step="0.1" value="50" aria-label="Normal or Ugly"></figure>
 <p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/addb3776052d0cdfb030d913a89ca094d96f298a" title="Level: object_to_follow and ugly mode" target="_blank" rel="noopener">addb377</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/119f39d63d03607d71d9f3fbc23c34d548d68f7c" title="Level: object_to_follow, fix sky" target="_blank" rel="noopener">119f39d</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/0f22253e3d0166710456246913abbfbd840d9b12" title="Rendering : ugly mode" target="_blank" rel="noopener">0f22253</a></p>
 </article>
@@ -1121,7 +1138,7 @@
 <div class="changes">
 <article id="2013-11-22-chrono">
 <h3><a href="#2013-11-22-chrono">A chrono</a></h3>
-<p>The time of your run is displayed. It starts when the level is loaded, and soon counts the hundredths (thanks to Nicolas Adenis-Lamarre, one of the authors of X-Moto).</p>
+<p>The time of your run is displayed. It starts when the level is loaded, and soon counts the hundredths (thanks to Nicolas Adenis-Lamarre, one of the authors of <a href="https://xmoto.org" target="_blank" rel="noopener">X-Moto</a>).</p>
 <figure class="shot" style="--ratio: 1.6667"><img src="2013/11-22/01-chrono.webp" width="1000" height="600" alt="A chrono" loading="lazy" decoding="async"></figure>
 <p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/2db5c76421b66500b4ec11d8aa554bc5ca551adb" title="ajout de chrono pas interactif (position du div)" target="_blank" rel="noopener">2db5c76</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/a05fa3acb08f95c96b0caa9dfc970bb3c616c162" title="chrono for the game" target="_blank" rel="noopener">a05fa3a</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/60ef0f6bdd589e945663be1fd98a6086cb18d83c" title="better chrono (start when everything is loaded and game started" target="_blank" rel="noopener">60ef0f6</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/43196a619b4e9671cb30f0d149fbf7b685e5bbfc" title="Timer : add cents" target="_blank" rel="noopener">43196a6</a></p>
 </article>
@@ -1176,7 +1193,7 @@
 <div class="changes">
 <article id="2013-10-13-2847-levels">
 <h3><a href="#2013-10-13-2847-levels">2,847 more levels</a></h3>
-<p>The levels of xmoto.org join the game, with a menu to choose one.</p>
+<p>The levels of <a href="https://xmoto.org" target="_blank" rel="noopener">xmoto.org</a> join the game, with a menu to choose one.</p>
 <figure class="shot" style="--ratio: 2.1223"><img src="2013/10-13/01-2847-levels.webp" width="1944" height="916" alt="2,847 more levels" loading="lazy" decoding="async"></figure>
 <p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/cf3821997453855ce44ef19d91e5c99f6fafec48" title="creation of level switcher" target="_blank" rel="noopener">cf38219</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/271d042957989e580fa1c90abf9e1e97f3e5c39c" title="download of levels from xmoto.tuxfamily.org" target="_blank" rel="noopener">271d042</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/1cf9e64b816a56cf0b31468668114c1a3684aa02" title="README, dezoom and more level in the select" target="_blank" rel="noopener">1cf9e64</a></p>
 </article>
@@ -1349,7 +1366,7 @@
 <div class="changes">
 <article id="2013-09-01-the-bike-moves">
 <h3><a href="#2013-09-01-the-bike-moves">The bike moves!</a></h3>
-<p>Two wheels, a frame, and it rides. The next day it also worked in Firefox.</p>
+<p>Two wheels, a frame, and it rides, even if the front wheel is still loose. The next day it also worked in Firefox.</p>
 <figure class="shot" style="--ratio: 3.3133"><video data-src="2013/09-01/01-the-bike-moves.mp4" data-poster="2013/09-01/01-the-bike-moves.poster.webp" width="1100" height="332" aria-label="The bike moves!" muted playsinline preload="none"></video></figure>
 <p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/114e43f144ba566231ed550d3ace55cbbf845670" title="work on joints" target="_blank" rel="noopener">114e43f</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/1a7782cc0c10b02d5842990e5db923041e7216bd" title="first wheel seems to work" target="_blank" rel="noopener">1a7782c</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/cac6b0c46c5226fb3a9a6faa93966f00531d2cdc" title="the moto is moving" target="_blank" rel="noopener">cac6b0c</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/0ca96cfea2da9f700ba891097d687a673584299a" title="it works on firefox" target="_blank" rel="noopener">0ca96cf</a></p>
 </article>
@@ -1360,7 +1377,7 @@
 <div class="changes">
 <article id="2013-08-30-something-to-roll">
 <h3><a href="#2013-08-30-something-to-roll">Something to roll</a></h3>
-<p>First physics: a ball, then a real wheel, rolls on the ground with the arrow keys. It starts at the right place and stops at the borders of the level.</p>
+<p>First physics, with <a href="https://box2d.org" target="_blank" rel="noopener">Box2D</a>: a ball, then a real wheel, rolls on the ground with the arrow keys. It starts at the right place and stops at the borders of the level.</p>
 <figure class="shot" style="--ratio: 3.3133"><video data-src="2013/08-30/01-something-to-roll.mp4" data-poster="2013/08-30/01-something-to-roll.poster.webp" width="1100" height="332" aria-label="Something to roll" muted playsinline preload="none"></video></figure>
 <p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/855cb1392cf00e31a451d586dd7ba674ded3725d" title="physics (ball is rolling with keyboard arrows" target="_blank" rel="noopener">855cb13</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/6ceb1caece293a2e11a3344853bf26a4fcd62c61" title="refactoring physics" target="_blank" rel="noopener">6ceb1ca</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/3146f145ce06f36aa55eb4dbf13276a7e20cdb0c" title="start wheel creation" target="_blank" rel="noopener">3146f14</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/ccfa696fcd3042e284676574ec3cbc2d4643e706" title="rolling wheel without debug mode" target="_blank" rel="noopener">ccfa696</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/e8f4ec3a5431c2673df5271197c353786d097e48" title="collision borders on the sides" target="_blank" rel="noopener">e8f4ec3</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/2b8736f8c464ee709a9d26f2e07f754f7edfeb8c" title="start position of moto" target="_blank" rel="noopener">2b8736f</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/a6fcf8bdc0745159085057ce2e6e7713143774af" title="background blocks management" target="_blank" rel="noopener">a6fcf8b</a></p>
 </article>
@@ -1371,7 +1388,7 @@
 <div class="changes">
 <article id="2013-08-26-first-level-in-a-browser">
 <h3><a href="#2013-08-26-first-level-in-a-browser">A first level in the browser</a></h3>
-<p>Day one: a web page reads an original X-Moto level and draws its ground, its sky and its signs. The green lines are the first physics. There is no bike yet.</p>
+<p>Day one: a web page reads an original <a href="https://xmoto.org" target="_blank" rel="noopener">X-Moto</a> level and draws its ground, its sky and its signs. The green lines are the first physics. There is no bike yet.</p>
 <figure class="shot" style="--ratio: 4.3636"><img src="2013/08-26/01-first-level-in-a-browser.webp" width="1920" height="440" alt="A first level in the browser" loading="lazy" decoding="async"></figure>
 <p class="commits" aria-label="Commits"><a href="https://github.com/MichaelHoste/xmoto.io/commit/01cf773cc5e084b931248d0b92f2fff9980a6fe1" title="Initial commit" target="_blank" rel="noopener">01cf773</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/b2a6cb8fe2867161b9dfb2f0974e5f0205b60537" title="first project structure" target="_blank" rel="noopener">b2a6cb8</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/12ca46e08941ed89286ca7446cf850c615eb1be0" title="first functional version with new structure. Ready for refactoring." target="_blank" rel="noopener">12ca46e</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/08e8727b9c48369fd856ab8e2b78710dc4e13a75" title="new structure (bin, src, lib and data" target="_blank" rel="noopener">08e8727</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/533ded2a085830671f7b0be59aeae6dbbc54f800" title="remove unused parts of code" target="_blank" rel="noopener">533ded2</a> <a href="https://github.com/MichaelHoste/xmoto.io/commit/a06f7c684334829020e20ecf0067f190fa8c8355" title="paths" target="_blank" rel="noopener">a06f7c6</a></p>
 </article>

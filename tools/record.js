@@ -108,6 +108,7 @@ const film = async (browser, shot, side, version, log) => {
     await page.addInitScript((want) => { window.__want = want; }, page_shot ? { ...want, options: s.options || {} } : want);
     if (s.storage) await page.addInitScript((storage) => { for (const key in storage) if (localStorage.getItem(key) === null) localStorage.setItem(key, storage[key]); }, s.storage);
     await page.addInitScript(install_clock);
+    if (s.no_ghost) await context.route('**/records/**', (route) => route.abort());
     if (s.no_fullscreen) await page.addInitScript(() => { delete Element.prototype.requestFullscreen; delete Element.prototype.webkitRequestFullscreen; Object.defineProperty(document, 'fullscreenEnabled', { value: false }); });
     const url = server.url + (s.query ? `?${s.query}` : typeof s.level == 'number' && !s.no_query ? `?level=${s.level}` : '');
     if (s.bests) { // (the best times of the player: { file: hundredths }, kept by the browser)
@@ -175,7 +176,9 @@ const film = async (browser, shot, side, version, log) => {
       const time = i * ms / 1000;
       const down = new Set((s.keys || []).filter(([at, , length = 0.1]) => at <= time + 1e-6 && time < at + length - 1e-6).map(([, key]) => key));
       for (const key of held) if (!down.has(key)) { await page.keyboard.up(KEYS[key]); held.delete(key); }
-      for (const key of down) if (!held.has(key) || s.repeat) { await page.keyboard.down(KEYS[key]); held.add(key); }
+      // (like a keyboard: again after 0.4s, then 30 times per second)
+      const again = (key) => { const since = Math.round((time - s.keys.filter(([at, name]) => name == key && at <= time + 1e-6).pop()[0]) * 60); return s.repeat && since >= 24 && since % 2 == 0; };
+      for (const key of down) if (!held.has(key) || again(key)) { await page.keyboard.down(KEYS[key]); held.add(key); }
       if (move) await move(time);
       for (const [at, text] of s.type || []) { // (0.12s per letter)
         const letter = Math.round((time - at) / 0.12);

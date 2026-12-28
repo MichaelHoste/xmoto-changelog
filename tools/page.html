@@ -44,6 +44,10 @@
 
       h1 { margin: 22px 0 6px; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; }
       .intro { margin: 0; max-width: 34em; color: var(--soft); font-size: 17px; }
+      .play { white-space: nowrap; text-decoration: none; }
+      .play span { text-decoration: underline; text-decoration-color: rgba(11, 118, 179, 0.35); }
+      .play:hover span { text-decoration-color: currentColor; }
+      .play svg { width: 0.56em; margin: 0 0.3em 0 0.1em; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; } /* (rounded corners, on the baseline of the text) */
       nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
       nav a { padding: 3px 11px; border-radius: 13px; background: rgba(0, 0, 0, 0.05); color: #555; font-size: 13px; font-weight: 600; text-decoration: none; }
       nav a:hover { background: rgba(0, 0, 0, 0.09); color: #222; }
@@ -74,6 +78,7 @@
       h3 a { color: inherit; text-decoration: none; }
       h3 a:hover { color: var(--blue-ink); }
       article p { margin: 0; max-width: 40em; }
+      article code { padding: 1px 5px; border-radius: 4px; background: rgba(0, 0, 0, 0.06); font: 0.88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
       article .commits { max-width: none; margin-top: 6px; font: 11px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
       .commits a { margin-right: 5px; color: #7b828c; text-decoration-color: transparent; }
       .commits a:hover { color: var(--blue-ink); text-decoration-color: currentColor; }
@@ -150,7 +155,7 @@
     <header>
       <a class="logo" href="../" title="Play"><img src="../web/images/logo.svg" alt="XMoto.io"><span aria-hidden="true"></span></a>
       <h1>Changelog</h1>
-      <p class="intro">Everything you can see, hear or feel that changed in the game, since the first wheel rolled in a browser in 2013.</p>
+      <p class="intro">This project started in 2013 and became, in 2026, a web and mobile port of <a href="https://xmoto.org" target="_blank" rel="noopener">X-Moto</a> that you can <a class="play" href="../"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M1.5 1.5v9L8.5 6z"/></svg><span>play here</span></a>. This is the complete list of its changes.</p>
       <nav aria-label="Years">
       {{links}}
       </nav>

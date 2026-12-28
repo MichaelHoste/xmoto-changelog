@@ -2,7 +2,7 @@
 
 ## Summary
 
-PixiJS is up to date, and every browser gets the same drawing.
+[PixiJS](https://pixijs.com) is up to date, and every browser gets the same drawing.
 
 ## Commits
 

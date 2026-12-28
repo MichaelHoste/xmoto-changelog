@@ -47,6 +47,7 @@ const drop = async ({ page }) => page.evaluate(() => {
 });
 
 // Before the axles, the scale of the level couldn't change: the canvas is enlarged
+// (and after them, else the texture of the ground isn't at the same scale)
 const enlarge = (factor) => ({ page }) => page.evaluate((factor) => {
   const level = window.__level, { ctx } = level, translate = ctx.translate.bind(ctx), display = level.display.bind(level);
   level.display = () => {
@@ -75,15 +76,15 @@ module.exports = [
   { name: '2013/08-26/01-first-level-in-a-browser', no_bike: true, restart: false, clip: [0, 228, 960, 220], density: 2 },
   { name: '2013/08-30/01-something-to-roll', no_bike: true, level: 'l1038.lvl', width: 2000, clip: [100, 560, 1100, 370], length: 8,
     keys: [[0.5, 'right', 0.02], [1, 'right', 0.02], [1.5, 'right', 0.02], [4, 'left', 0.02], [4.4, 'left', 0.02], [4.8, 'left', 0.02], [5.2, 'left', 0.02]] },
-  { name: '2013/09-01/01-the-bike-moves', length: 8, width: 2000, clip: [100, 560, 1100, 370], keys: [[0.5, 'up', 3], [4.5, 'left', 1.5], [6.3, 'up', 1.5]], repeat: true },
-  { name: '2013/09-13/01-axles', before: { setup: enlarge(4.6) }, after: { view: { scale: 230 } } },
+  { name: '2013/09-01/01-the-bike-moves', length: 8, width: 2000, clip: [100, 560, 1100, 370], keys: [[0.4, 'up', 0.9], [2.4, 'down', 1], [4.6, 'up', 1.1]], repeat: true },
+  { name: '2013/09-13/01-axles', setup: enlarge(4.6) },
   { name: '2013/09-20/01-suspensions', ...SIDE, from: 0.02, length: 4, slow: 4, after: { version: 'c6a75e8' }, view: { scale: 200 }, setup: drop },
   { name: '2013/09-22/01-the-rider', ...SIDE, length: 6, sides: ['before', 'after'], before: { version: '1f2c73b' }, after: { version: '4aa3237' }, keys: [[0.8, 'up', 2], [3.5, 'left', 0.6]], repeat: true, view: { scale: 130 } },
   { name: '2013/09-24/01-first-ghost', level: 'l3.lvl', length: 5, setup: with_ghost(8), drive: { speed: 6.5 } },
   { name: '2013/09-26/01-order-of-blocks', level: 'l1287.lvl', hd: true, view: { scale: 30, at: [0, 14] } },
   { name: '2013/09-27/01-proud-of-the-rider', ...SIDE, length: 5, keys: [[0, 'up', 1.2], [2, 'left', 0.5], [3, 'up', 1], [4.4, 'right', 0.5]], repeat: true, view: { scale: 130 } },
   { name: '2013/10-06/01-flip', level: 'l1038.lvl', length: 7, view: { scale: 110 }, keys: [[0.3, 'up', 0.8], [1.6, 'space', 0.1], [2, 'up', 0.9], [3.6, 'space', 0.1], [4, 'up', 0.9], [5.6, 'space', 0.1], [6, 'up', 0.7]] },
-  { name: '2013/10-07/01-thrown-off', level: 'l3.lvl', length: 5, keys: [[0, 'up', 5], [0.8, 'left', 3]], view: { scale: 100 } },
+  { name: '2013/10-07/01-thrown-off', level: 'l3.lvl', length: 5, keys: [[0, 'up', 2.5], [0.8, 'left', 1.7]], view: { scale: 100 } },
   { name: '2013/10-07/02-sprites-real-size', level: 'l1.lvl', hd: true, view: { scale: 80, at: [-4.2, 1.5] } },
   { name: '2013/10-08/01-grass', level: 'l1.lvl', hd: true, view: { scale: 85, at: [-5, 1.4] } },
   { name: '2013/10-11/01-strawberries', level: 'l8.lvl', from: 1.5, length: 7, drive: { speed: 5 } },
@@ -101,6 +102,7 @@ module.exports = [
   { name: '2014/03-23/01-new-design', page: true, width: 1280, height: 780, hide: false, level: 'l1.lvl' },
   { name: '2014/03-23/02-play-with-the-physics', ...SIDE, sides: ['before', 'after'], length: 8, drive: { speed: 9 },
     before: { version: '9778f20', query: 'level=1010&debug=false&left_wheel.radius=0.55' }, after: { version: '9778f20', query: 'level=1010&debug=false&gravity=2.5' } },
+  { name: '2014/03-23/03-debug-mode', length: 7, drive: { speed: 9 }, before: { query: 'level=1010&debug=false' }, after: { query: 'level=1010&debug=true' } },
   { name: '2014/03-24/01-previous-next', page: true, width: 1280, height: 760, density: 1, length: 6, query: 'level=2',
     mouse: [[0, [640, 600]], [1.2, '#next-level', 'load'], [2.8, '#next-level', 'load'], [4.4, '#next-level', 'load'], [6, [1100, 640]]] },
   { name: '2014/04-05/01-livelier-camera', ...SIDE, level: 1010, length: 8, drive: { speed: 14 } },
@@ -161,6 +163,7 @@ module.exports = [
   { name: '2026/12-19/02-phone-settings', phone: true, query: 'level=943&mobile=true', from: 0.8, setup: ({ page }) => page.evaluate(() => { const gear = document.querySelector('.tc-settings, .tc-gear, [title*="ettings"]'); gear.click(); }) },
   { name: '2026/12-19/05-calmer-screen', phone: true, query: 'level=943&mobile=true', from: 6, touch_run: true },
   { name: '2026/12-19/06-sharper', level: 943, width: 480, height: 300, density: 2, lossless: true, clean: true, view: { scale: 95, at: [-24.4, -7] } },
+  { name: '2026/12-19/08-debug-view', level: 943, from: 10.5, run: true, clean: true, no_ghost: true, before: { query: 'level=943' }, after: { query: 'level=943&debug=true&debug_physics=true' } },
   { name: '2026/12-20/01-the-right-sky', level: 6313, hd: true, clean: true, view: { scale: 50 } },
   { name: '2026/12-20/01-the-right-sky', clip_name: '2', level: 13193, hd: true, clean: true, view: { scale: 50 } },
   { name: '2026/12-20/02-behind-the-blocks', level: 1686, hd: true, clean: true, view: { scale: 60, at: [-37, 21.5] } },

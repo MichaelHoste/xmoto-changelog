@@ -2,7 +2,7 @@
 
 ## Summary
 
-First physics: a ball, then a real wheel, rolls on the ground with the arrow keys. It starts at the right place and stops at the borders of the level.
+First physics, with [Box2D](https://box2d.org): a ball, then a real wheel, rolls on the ground with the arrow keys. It starts at the right place and stops at the borders of the level.
 
 ## Commits
 
