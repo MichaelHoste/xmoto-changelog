@@ -85,7 +85,7 @@
 
       /* The images and the videos */
       figure { position: relative; margin: 12px 0 0; }
-      figure img, figure video { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); color: transparent; } /* (their place, before they're loaded) */
+      figure img, figure video { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); background: center / 100% 100% no-repeat; color: transparent; } /* (their place before they're loaded, with a blurry image: build.js) */
       .shot:not(.phone), .slider:not(.phone), .pair .side { overflow: hidden; border-radius: 10px; background: #dfe3e8; box-shadow: 0 1px 2px rgba(20, 30, 45, 0.18), 0 8px 26px rgba(20, 30, 45, 0.14); }
       .label { position: absolute; left: 9px; top: 9px; padding: 2px 9px; border-radius: 12px; background: rgba(16, 20, 26, 0.72); color: #fff; font-size: 11.5px; font-weight: 600; line-height: 1.5; pointer-events: none; }
       video { cursor: pointer; }
@@ -236,7 +236,7 @@
         }
         return [figure, {
           near: function() {
-            images.forEach(function(image) { if (!image.src) image.src = image.dataset.src })
+            images.splice(0).forEach(function(image) { image.src = image.dataset.src })
             videos.forEach(function(video) { if (!video.poster) video.poster = video.dataset.poster })
           },
           play: function() {

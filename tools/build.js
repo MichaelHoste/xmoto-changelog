@@ -8,6 +8,7 @@
 const fs     = require('fs');
 const crypto = require('crypto');
 const path = require('path');
+const { execFileSync } = require('child_process');
 
 const ROOT   = path.join(__dirname, '..');
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -36,11 +37,21 @@ const webp_size = (file) => {
 // it, and never shows an old one
 const address = (file) => `${file}?v=${crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, file))).digest('hex').slice(0, 8)}`;
 
+// (an image without an address has the icon of a broken one)
+const EMPTY = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E";
+
+// What's seen while a file loads: the same image, 20 pixels wide, in the page
+// itself (the browser blurs it when it enlarges it)
+const blur = (file) => {
+  const data = execFileSync('cwebp', ['-quiet', '-resize', '20', '0', '-q', '80', '-sharp_yuv', '-m', '6', path.join(ROOT, file), '-o', '-'], { maxBuffer: 1e6 });
+  return `style="background-image: url(data:image/webp;base64,${data.toString('base64')})"`;
+};
+
 // An image or a video ({ file: without its extension, video:, size: }), loaded by
 // page.html when it's looked at
 const element = ({ file, video, size: [width, height] }, alt) => video
-  ? `<video data-src="${address(`${file}.mp4`)}" data-av1="${address(`${file}.av1.mp4`)}" data-poster="${address(`${file}.poster.webp`)}" width="${width}" height="${height}" aria-label="${alt}" muted playsinline preload="none"></video>`
-  : `<img data-src="${address(`${file}.webp`)}" width="${width}" height="${height}" alt="${alt}" decoding="async">`;
+  ? `<video data-src="${address(`${file}.mp4`)}" data-av1="${address(`${file}.av1.mp4`)}" data-poster="${address(`${file}.poster.webp`)}" width="${width}" height="${height}" ${blur(`${file}.poster.webp`)} aria-label="${alt}" muted playsinline preload="none"></video>`
+  : `<img src="${EMPTY}" data-src="${address(`${file}.webp`)}" width="${width}" height="${height}" ${blur(`${file}.webp`)} alt="${alt}" decoding="async">`;
 
 const figure = (clip, title, shown, labels) => {
   const [width, height] = (clip.after || clip.only).size;
@@ -78,7 +89,8 @@ const change = (dir, name) => {
       const video = parts[4] == 'mp4', stem = file.replace(/\.(webp|mp4)$/, '');
       if (video && !['poster.webp', 'av1.mp4'].every((end) => fs.existsSync(path.join(ROOT, dir, `${stem}.${end}`)))) continue; // (being filmed)
       const size  = webp_size(path.join(ROOT, dir, `${stem}${video ? '.poster' : ''}.webp`));
-      const phone = size[0] / size[1] > 2.1 && size[0] == 1688 || size[1] == 1688;
+      const ratio = size[0] / size[1];
+      const phone = Math.abs(ratio - 844 / 390) < 0.02 || Math.abs(ratio - 390 / 844) < 0.02; // (record.js: a screen of 844x390)
       (clips[parts[2] || '1'] = clips[parts[2] || '1'] || {})[parts[3] || 'only'] = { file: `${dir}/${stem}`, video, size, phone };
     }
     const keys = Object.keys(clips).filter((key) => clips[key].only || (clips[key].before && clips[key].after)).sort();
