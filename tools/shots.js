@@ -72,6 +72,28 @@ const home_screen = () => {
   </style><div class="phone"><div class="screen">${colors.slice(0, 9).map(app).join('')}<b><img src="data:image/png;base64,${icon}"><span>XMoto</span></b>${colors.slice(8).map(app).join('')}</div></div>`;
 };
 
+// The video of a dialog (web/install_help.js), at each image: the clock of the page
+// (page.js) doesn't move it. The mouse over the dialog: both in the top layer
+const play_dialog_video = async (speed) => {
+  const video = document.querySelector('dialog video'), mouse = document.getElementById('changelog-mouse');
+  if (!video) return;
+  if (!video.opened) {
+    video.autoplay = false;
+    video.src = URL.createObjectURL(await (await fetch(video.src)).blob()); // (the server of the versions can't send a part of a file)
+    await new Promise((resolve) => video.addEventListener('loadeddata', resolve, { once: true }));
+    video.pause();
+    video.opened = performance.now();
+    mouse.popover = 'manual';
+    mouse.showPopover();
+  }
+  const image = Math.floor(Math.min((performance.now() - video.opened) / 1000 * speed, video.duration - 0.1) * 30);
+  if (image == video.image) return;
+  video.image = image;
+  const shown = new Promise((resolve) => video.requestVideoFrameCallback(resolve));
+  video.currentTime = (image + 0.5) / 30;
+  await shown;
+};
+
 module.exports = [
   // 2013
   { name: '2013/08-26/01-first-level-in-a-browser', no_bike: true, restart: false, clip: [0, 228, 960, 220], density: 2 },
@@ -184,4 +206,9 @@ module.exports = [
   { name: '2026/12-28/01-level-packs', page: true, width: 920, height: 500, query: 'level=943', clean: true, length: 10.3, poster: 4.2,
     setup: async ({ page }) => { await page.evaluate(() => { window.__level.paused = true; document.querySelector('#level-picker-button').click(); }); await page.waitForTimeout(500); },
     mouse: [[0, [480, 62]], [1.3, '.lp-pack-button@0.9', 'click', 0.8], [3.1, '.lp-crappy@0.87', 'click', 0.9], [5.2, '.lp-pack-option[data-index="7"]', null, 0.9], [6, '.lp-pack-option[data-index="7"]', 'click'], [7.9, '#lp-row-7@0.36', null, 0.8]] },
+  { name: '2026/12-29/01-how-to-install-it', page: true, width: 920, height: 510, query: 'level=943&width=820&height=440', fps: 30, length: 13, poster: 7,
+    css: '#changelog-mouse { margin: 0; padding: 0; border: 0; overflow: visible; background: none } .ih-content video { border-radius: 30px }',
+    setup: async ({ page, tick }) => { for (let i = 0; i < 90; i++) await tick(1000 / 60); await page.evaluate(() => { window.__level.paused = true; scrollTo(0, document.body.scrollHeight); }); },
+    mouse: [[0, [650, 455]], [0.9, '.app-links [data-system=android]', null, 0.5], [1.7, '.app-links [data-system=android]', 'click'], [2.8, [860, 440], null, 0.7]],
+    each: (time, { page }) => page.evaluate(play_dialog_video, 1.35) },
 ];

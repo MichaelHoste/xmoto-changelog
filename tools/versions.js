@@ -14,7 +14,7 @@ const { execFileSync, execFile } = require('child_process');
 
 const ROOT  = path.join(__dirname, '..', '..'); // (the game)
 const CACHE = path.join(os.tmpdir(), 'xmoto-changelog', 'versions');
-const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', png: 'image/png', jpg: 'image/jpeg', svg: 'image/svg+xml', json: 'application/json', ogg: 'audio/ogg' };
+const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', png: 'image/png', jpg: 'image/jpeg', svg: 'image/svg+xml', json: 'application/json', ogg: 'audio/ogg', mp4: 'video/mp4' };
 
 const git = (...args) => execFileSync('git', ['-C', ROOT, ...args], { maxBuffer: 1e9 }).toString();
 
